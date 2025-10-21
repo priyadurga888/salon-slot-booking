@@ -1,0 +1,40 @@
+# This is a Render Blueprint file
+# It defines all the services in your project.
+
+services:
+  # --- Backend Service (Web Service) ---
+  - type: web
+    name: my-project-backend
+    runtime: node
+    # Tell Render to look in the 'backend' folder
+    rootDir: backend
+    plan: free # Use the free instance type
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # --- IMPORTANT ---
+      # You MUST go to the Render dashboard after this is deployed
+      # and add your secrets (like DATABASE_URL, JWT_SECRET)
+      # in the 'Environment' tab for this backend service.
+
+  # --- Frontend Service (Static Site) ---
+  - type: static
+    name: my-project-frontend
+    # Tell Render to look in the 'frontend' folder
+    rootDir: frontend
+    plan: free # Use the free instance type
+    buildCommand: npm run build
+    # 'build' is the folder create-react-app makes.
+    # Use 'dist' if you are using Vite.
+    publishDir: build
+    # This part automatically links the frontend to the backend
+    envVars:
+      - key: REACT_APP_API_URL # Use VITE_API_URL if you use Vite
+        # This takes the URL from the 'my-project-backend' service
+        # and gives it to your React app.
+        fromService:
+          type: web
+          name: my-project-backend
+          property: url
