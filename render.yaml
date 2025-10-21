@@ -20,7 +20,7 @@ services:
       # in the 'Environment' tab for this backend service.
 
   # --- Frontend Service (Static Site) ---
-  - type: static
+  - type: staticSite  # <-- 🚀 FIX #1: Was 'static'
     name: my-project-frontend
     # Tell Render to look in the 'frontend' folder
     rootDir: frontend
@@ -29,6 +29,8 @@ services:
     # 'build' is the folder create-react-app makes.
     # Use 'dist' if you are using Vite.
     publishDir: build
+    
+    # --- 🚀 FIX #2: envVars block was indented too far ---
     # This part automatically links the frontend to the backend
     envVars:
       - key: REACT_APP_API_URL # Use VITE_API_URL if you use Vite
